@@ -159,3 +159,56 @@ h1,h2,h3{hyphens:none}
   .cycle-node,.cycle-arrow{display:none}
   .site-footer{padding:28px 20px 18px}
 }
+
+/* === COTIZADOR CON FOTO === */
+.cotizador-simple-wrap{width:min(1380px,calc(100% - 56px));margin:36px auto 84px}
+.cotizador-header-min{margin-bottom:26px}
+.cotizador-header-min h1{font-size:clamp(2.2rem,3.8vw,3.6rem);margin-bottom:0}
+.cotizador-simple-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:28px;align-items:start}
+.cotizador-card-main,.cotizador-card-quote{background:#fffaf6;border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+.camera-stage{position:relative;background:#162419;border-radius:20px;min-height:410px;display:grid;place-items:center;overflow:hidden}
+#cameraVideo,#photoCanvas{width:100%;max-height:540px;object-fit:contain;display:block}
+#photoCanvas{cursor:grab;touch-action:none}
+#photoCanvas:active{cursor:grabbing}
+.camera-placeholder{display:grid;justify-items:center;gap:16px;padding:32px;text-align:center}
+.big-cam-btn{font-size:1rem;padding:18px 34px;cursor:pointer}
+.upload-link{color:#dceeb1;font-weight:700;font-size:.95rem;text-decoration:underline;cursor:pointer}
+.live-cam-controls{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;align-items:center;gap:18px;z-index:3}
+.shutter-btn{width:68px;height:68px;border-radius:50%;border:5px solid #fff;background:var(--green-2);box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer;transition:.15s ease}
+.shutter-btn:hover{transform:scale(1.06)}
+.cam-cancel-btn{background:rgba(255,255,255,.92);cursor:pointer}
+.photo-adjust-bar{margin-top:16px;display:grid;gap:14px}
+.adjust-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.9rem;font-weight:750;color:var(--deep)}
+.width-slider-row{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px}
+.width-slider-row label{font-size:.95rem;color:var(--deep)}
+.width-slider-row input[type="range"]{width:100%;accent-color:var(--green);cursor:pointer}
+.quick-presets{display:flex;flex-wrap:wrap;gap:8px}
+.preset-pill{border:1px solid var(--line);background:#fbf8f2;color:var(--deep);border-radius:999px;padding:7px 14px;font:inherit;font-size:.82rem;font-weight:800;cursor:pointer}
+.preset-pill.active{background:var(--green);color:#fff;border-color:var(--green)}
+.cotizador-card-quote h2{font-size:1.55rem;margin-bottom:14px}
+.product-selector{display:grid;gap:10px}
+.prod-chip{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:13px 16px;border-radius:14px;border:2px solid var(--line);background:#fff;cursor:pointer;font:inherit;transition:.15s ease}
+.prod-chip strong{font-size:.95rem;color:var(--deep)}
+.prod-chip span{font-size:.84rem;color:var(--muted);font-weight:700}
+.prod-chip.active.green{border-color:var(--green);background:#f2f8ea}
+.prod-chip.active.blue{border-color:var(--blue);background:#eef5fc}
+.prod-chip.active.brown{border-color:var(--brown);background:#faf2ea}
+.quote-summary{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0}
+.summary-rows{display:grid;gap:8px;font-size:.92rem}
+.summary-rows>div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #f2ebe3;padding-bottom:6px}
+.summary-rows span{color:var(--muted)}
+.summary-rows strong{color:var(--deep);text-align:right}
+.summary-total{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:8px;font-size:1.15rem}
+.summary-total strong{font-size:1.55rem;color:var(--green)}
+.quote-disclaimer{font-size:.78rem;margin-top:8px;line-height:1.35}
+.quote-cta-group{display:grid;gap:10px}
+.quote-cta-group .btn{width:100%;cursor:pointer}
+.small-btn{padding:9px 16px;font-size:.8rem;cursor:pointer}
+@media(max-width:1050px){.cotizador-simple-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.cotizador-simple-wrap{width:calc(100% - 32px)}.camera-stage{min-height:330px}.cotizador-card-main,.cotizador-card-quote{padding:18px}}
+
+.cotizador-tip-line{margin-top:10px;max-width:720px;font-size:.98rem}
+.calib-status{font-size:.9rem;font-weight:850;color:var(--muted);padding:6px 12px;border-radius:999px;background:#efe9df}
+.calib-status.ok{background:#eef5c9;color:var(--green)}
+.distance-bar{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:10px}
+.distance-bar label{font-size:.9rem;font-weight:750;color:var(--deep)}

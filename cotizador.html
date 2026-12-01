@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TOTOKA Company | Cotizador Real con Foto</title>
+  <link rel="icon" type="image/png" href="images/totokacompanyicono.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="images/totokacompanyicono.png" alt="TOTOKA">
+      <span>TOTOKA<small>Company</small></span>
+    </a>
+    <button class="menu-toggle" onclick="toggleMenu()" type="button">Menu</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Inicio</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="productos.html">Productos</a>
+      <a href="sostenibilidad.html">Sostenibilidad</a>
+      <a class="active" href="cotizador.html">Cotizador</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cotizador-simple-wrap">
+      <div class="cotizador-header-min">
+        <p class="eyebrow">Cotizador con cámara</p>
+        <h1>Toma una foto y obtén la <span>medida real.</span></h1>
+        <p class="cotizador-tip-line">Para mayor precisión, pega o coloca una <strong>hoja blanca tamaño carta</strong> sobre la pared o piso antes de tomar la foto, o selecciona a qué distancia estás.</p>
+      </div>
+
+      <div class="cotizador-simple-grid">
+        <div class="cotizador-card-main">
+          <div class="camera-stage" id="cameraStage">
+            <video id="cameraVideo" autoplay playsinline muted hidden></video>
+            <canvas id="photoCanvas" hidden></canvas>
+
+            <div class="camera-placeholder" id="cameraPlaceholder">
+              <button class="btn solid big-cam-btn" type="button" id="openCameraBtn">
+                📷 Abrir cámara y tomar foto
+              </button>
+              <label class="upload-link">
+                <input type="file" id="photoInput" accept="image/*" capture="environment" hidden>
+                o elegir foto de la galería
+              </label>
+            </div>
+
+            <div class="live-cam-controls" id="liveCamControls" hidden>
+              <button class="shutter-btn" type="button" id="captureBtn" aria-label="Tomar foto"></button>
+              <button class="btn outline small-btn cam-cancel-btn" type="button" id="cancelCamBtn">Cancelar</button>
+            </div>
+          </div>
+
+          <div class="photo-adjust-bar" id="photoAdjustBar" hidden>
+            <div class="adjust-top">
+              <span class="calib-status" id="calibStatus">Calculando escala óptica...</span>
+              <button class="btn outline small-btn" type="button" id="retakeBtn">Tomar otra</button>
+            </div>
+
+            <div class="distance-bar" id="distanceBar">
+              <label>¿A qué distancia tomaste la foto? (cálculo óptico sin hoja):</label>
+              <div class="quick-presets">
+                <button type="button" class="preset-pill" data-dist="2">Cerca (~2 m)</button>
+                <button type="button" class="preset-pill active" data-dist="3.5">Media (~3.5 m)</button>
+                <button type="button" class="preset-pill" data-dist="6">Lejos (~6 m)</button>
+                <button type="button" class="preset-pill" data-dist="10">Azotea (~10 m)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="cotizador-card-quote">
+          <h2>1. Elige el producto</h2>
+          <div class="product-selector" id="productSelector">
+            <button type="button" class="prod-chip active green" data-product="imperm">
+              <strong>TOTOKA IMPERM</strong>
+              <span>Impermeabilizante</span>
+            </button>
+            <button type="button" class="prod-chip blue" data-product="color">
+              <strong>TOTOKA COLOR</strong>
+              <span>Pintura ecológica</span>
+            </button>
+            <button type="button" class="prod-chip brown" data-product="base">
+              <strong>TOTOKA BASE</strong>
+              <span>Resina acrílica</span>
+            </button>
+          </div>
+
+          <div class="quote-summary">
+            <div class="summary-rows">
+              <div><span>Medidas estimadas</span><strong id="sumDims">—</strong></div>
+              <div><span>Área calculada</span><strong id="sumArea">0.0 m²</strong></div>
+              <div><span>Material (2 manos)</span><strong id="sumLiters">0.0 L</strong></div>
+              <div><span>Presentación sugerida</span><strong id="sumPacks">—</strong></div>
+            </div>
+            <div class="summary-total">
+              <span>Presupuesto</span>
+              <strong id="sumTotal">$0 MXN</strong>
+            </div>
+            <p class="quote-disclaimer">* Incluye 2 manos y 10% de margen por absorción.</p>
+          </div>
+
+          <div class="quote-cta-group">
+            <button class="btn solid" type="button" id="sendWhatsappBtn">Pedir por WhatsApp</button>
+            <button class="btn outline" type="button" id="sendEmailBtn">Enviar por correo</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="images/totokacompanyicono.png" alt="TOTOKA">
+      <strong>TOTOKA Company</strong>
+      <p>Del desecho al desarrollo. Materiales sostenibles para construir un futuro mejor.</p>
+    </div>
+    <div class="footer-links">
+      <h3>Enlaces rápidos</h3>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="productos.html">Productos</a>
+        <a href="sostenibilidad.html">Sostenibilidad</a>
+        <a href="cotizador.html">Cotizador</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+    <div class="footer-contact">
+      <h3>Contacto</h3>
+      <a href="mailto:totokainnova@gmail.com?subject=Informaci%C3%B3n%20TOTOKA">totokainnova@gmail.com</a>
+      <a href="https://wa.me/524434815514?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20TOTOKA" target="_blank" rel="noopener">443 481 5514</a>
+    </div>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/totokacompany?igsh=cjJ6MGdsd3k1b3hm" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="16.8" cy="7.2" r=".8"/></svg></a>
+      <a href="https://www.facebook.com/totokacompanyMX" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h2V5h-2.4C10.8 5 10 6.7 10 8.8V11H8v3h2v6h3v-6h2.4l.6-3h-3V8.9c0-.6.2-.9 1-.9Z"/></svg></a>
+      <a href="https://www.linkedin.com/company/totokacompany/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9.5V19"/><path d="M6.5 5v.1"/><path d="M11 19v-9.5"/><path d="M11 13.8c0-2.4 1.4-4.2 3.8-4.2 2.2 0 3.7 1.5 3.7 4.3V19"/><path d="M4 19h5"/><path d="M9 9.5H4"/><path d="M9 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/></svg></a>
+    </div>
+    <small>© 2026 TOTOKA COMPANY — Todos los derechos reservados.</small>
+  </footer>
+  <script src="script.js"></script>
+  <script src="cotizador.js"></script>
+</body>
+</html>
