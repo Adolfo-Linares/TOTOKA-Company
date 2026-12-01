@@ -44,7 +44,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const refPills = document.querySelectorAll('.ref-pill');
   const customRefInput = document.getElementById('customRefInput');
   const distPills = document.querySelectorAll('.preset-pill');
+  const distanceRange = document.getElementById('distanceRange');
+  const distanceInput = document.getElementById('distanceInput');
   const productButtons = document.querySelectorAll('.prod-chip');
+  const packButtons = document.querySelectorAll('.pack-pill');
   const coatsSelect = document.getElementById('coatsSelect');
   const surfaceSelect = document.getElementById('surfaceSelect');
 
@@ -60,6 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let stream = null;
   let capturedImage = null;
   let selectedProduct = 'imperm';
+  let selectedPack = 'auto'; // 'auto' | '1L' | '19L'
   let draggingCorner = -1;
   let cameraDistanceMeters = 3.5;
   let detectedFovDeg = 65; // Se actualiza si la foto trae EXIF FocalLengthIn35mmFilm
@@ -350,11 +354,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (manualPpm) {
       calibStatus.textContent = '✓ Calibrado con tu referencia';
       calibStatus.className = 'calib-badge ok';
-      distanceBar.hidden = true;
+      distanceBar.hidden = false;
     } else if (detectedSheet) {
       calibStatus.textContent = '✓ Hoja carta detectada (escala real)';
       calibStatus.className = 'calib-badge ok';
-      distanceBar.hidden = true;
+      distanceBar.hidden = false;
     } else {
       calibStatus.textContent = `Estimación óptica (${Math.round(detectedFovDeg)}° FOV)`;
       calibStatus.className = 'calib-badge';
@@ -592,20 +596,45 @@ document.addEventListener('DOMContentLoaded', () => {
     draggingCorner = -1;
   });
 
-  distPills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      cameraDistanceMeters = parseFloat(pill.dataset.dist) || 3.5;
-      distPills.forEach((p) => p.classList.remove('active'));
-      pill.classList.add('active');
-      drawScene();
-      updateQuote();
+  function setCameraDistance(meters) {
+    const val = Math.max(0.5, Math.min(30, parseFloat(meters) || 3.5));
+    cameraDistanceMeters = val;
+    if (distanceRange) distanceRange.value = Math.min(20, val);
+    if (distanceInput) distanceInput.value = val;
+    distPills.forEach((p) => {
+      p.classList.toggle('active', parseFloat(p.dataset.dist) === val);
     });
+    // Si el usuario ajusta la distancia manualmente, usa cálculo óptico con esa distancia
+    manualPpm = null;
+    detectedSheet = null;
+    updateCalibBadge();
+    drawScene();
+    updateQuote();
+  }
+
+  distPills.forEach((pill) => {
+    pill.addEventListener('click', () => setCameraDistance(pill.dataset.dist));
   });
+  if (distanceRange) {
+    distanceRange.addEventListener('input', () => setCameraDistance(distanceRange.value));
+  }
+  if (distanceInput) {
+    distanceInput.addEventListener('input', () => setCameraDistance(distanceInput.value));
+  }
 
   productButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       selectedProduct = btn.dataset.product;
       productButtons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      updateQuote();
+    });
+  });
+
+  packButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedPack = btn.dataset.pack;
+      packButtons.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       updateQuote();
     });
@@ -630,14 +659,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const waste = parseFloat(surfaceSelect.value) || 0;
     const totalLiters = ((dims.area * coats) / prod.yieldPerLiter) * (1 + waste);
 
-    let buckets19 = Math.floor(totalLiters / 19);
-    const rem = Math.ceil(totalLiters - buckets19 * 19);
+    let buckets19 = 0;
     let cans1 = 0;
 
-    if (rem * prod.price1L >= prod.price19L) {
-      buckets19 += 1;
+    if (selectedPack === '1L') {
+      cans1 = Math.max(1, Math.ceil(totalLiters));
+    } else if (selectedPack === '19L') {
+      buckets19 = Math.max(1, Math.ceil(totalLiters / 19));
     } else {
-      cans1 = rem;
+      buckets19 = Math.floor(totalLiters / 19);
+      const rem = Math.ceil(totalLiters - buckets19 * 19);
+      if (rem * prod.price1L >= prod.price19L) {
+        buckets19 += 1;
+      } else {
+        cans1 = rem;
+      }
     }
 
     const totalCost = buckets19 * prod.price19L + cans1 * prod.price1L;

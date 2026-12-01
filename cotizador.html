@@ -100,9 +100,16 @@
               </div>
             </div>
 
-            <!-- Selector rápido de distancia si no hay referencia física -->
+            <!-- Control preciso de distancia desde donde se tomó la foto -->
             <div class="distance-drawer" id="distanceBar">
-              <span class="dist-label">Distancia aproximada de la toma:</span>
+              <div class="dist-header">
+                <span class="dist-label">Distancia desde donde tomaste la foto:</span>
+                <div class="dist-number-wrap">
+                  <input type="number" id="distanceInput" min="0.5" max="30" step="0.5" value="3.5" aria-label="Distancia en metros">
+                  <span>m</span>
+                </div>
+              </div>
+              <input type="range" id="distanceRange" class="dist-slider" min="0.5" max="20" step="0.5" value="3.5" aria-label="Ajustar distancia">
               <div class="dist-pills">
                 <button type="button" class="preset-pill" data-dist="2">2 m (cerca)</button>
                 <button type="button" class="preset-pill active" data-dist="3.5">3.5 m (normal)</button>
@@ -138,6 +145,15 @@
               </div>
               <span class="chip-yield">5.0 m²/L</span>
             </button>
+          </div>
+
+          <div class="pack-selector-group">
+            <span class="pack-label">Presentación preferida</span>
+            <div class="pack-pills" id="packSelector">
+              <button type="button" class="pack-pill active" data-pack="auto">Combinada</button>
+              <button type="button" class="pack-pill" data-pack="1L">Bote 1 LT</button>
+              <button type="button" class="pack-pill" data-pack="19L">Cubeta 19 LT</button>
+            </div>
           </div>
 
           <div class="quote-options-row">
