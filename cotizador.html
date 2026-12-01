@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TOTOKA Company | Cotizador Real con Foto</title>
+  <title>TOTOKA Company | Cotizador con Foto</title>
   <link rel="icon" type="image/png" href="images/totokacompanyicono.png">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -25,87 +25,157 @@
   </header>
 
   <main>
-    <section class="cotizador-simple-wrap">
-      <div class="cotizador-header-min">
-        <p class="eyebrow">Cotizador con cámara</p>
-        <h1>Toma una foto y obtén la <span>medida real.</span></h1>
-        <p class="cotizador-tip-line">Para mayor precisión, pega o coloca una <strong>hoja blanca tamaño carta</strong> sobre la pared o piso antes de tomar la foto, o selecciona a qué distancia estás.</p>
+    <section class="cotizador-wrap">
+      <div class="cotizador-intro">
+        <p class="eyebrow">Cotizador inteligente</p>
+        <h1>Mide tu espacio con una <span>foto real.</span></h1>
+        <p class="cotizador-lead">
+          Toma una foto de tu muro, techo o piso. Coloca una <strong>hoja blanca carta</strong> como referencia para precisión automática, o calibra con cualquier objeto conocido en segundos.
+        </p>
       </div>
 
-      <div class="cotizador-simple-grid">
-        <div class="cotizador-card-main">
+      <div class="cotizador-grid">
+        <!-- VISOR DE CÁMARA Y MEDICIÓN -->
+        <section class="cotizador-panel-photo">
           <div class="camera-stage" id="cameraStage">
             <video id="cameraVideo" autoplay playsinline muted hidden></video>
             <canvas id="photoCanvas" hidden></canvas>
 
-            <div class="camera-placeholder" id="cameraPlaceholder">
-              <button class="btn solid big-cam-btn" type="button" id="openCameraBtn">
-                📷 Abrir cámara y tomar foto
-              </button>
-              <label class="upload-link">
-                <input type="file" id="photoInput" accept="image/*" capture="environment" hidden>
-                o elegir foto de la galería
-              </label>
+            <!-- Estado inicial limpio -->
+            <div class="camera-empty-state" id="cameraPlaceholder">
+              <div class="cam-icon-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8Z"/>
+                  <circle cx="12" cy="13" r="3.5"/>
+                </svg>
+              </div>
+              <h2>Captura o sube tu superficie</h2>
+              <p>Encuadra de frente el muro o losa que deseas cubrir.</p>
+              <div class="cam-start-actions">
+                <button class="btn solid" type="button" id="openCameraBtn">
+                  Abrir cámara
+                </button>
+                <label class="btn outline upload-label">
+                  <input type="file" id="photoInput" accept="image/*" capture="environment" hidden>
+                  Subir foto
+                </label>
+              </div>
+              <span class="cam-tip-pill">Tip: una hoja carta (21.6 × 27.9 cm) pegada en la zona mejora la precisión</span>
             </div>
 
-            <div class="live-cam-controls" id="liveCamControls" hidden>
-              <button class="shutter-btn" type="button" id="captureBtn" aria-label="Tomar foto"></button>
-              <button class="btn outline small-btn cam-cancel-btn" type="button" id="cancelCamBtn">Cancelar</button>
-            </div>
-          </div>
-
-          <div class="photo-adjust-bar" id="photoAdjustBar" hidden>
-            <div class="adjust-top">
-              <span class="calib-status" id="calibStatus">Calculando escala óptica...</span>
-              <button class="btn outline small-btn" type="button" id="retakeBtn">Tomar otra</button>
-            </div>
-
-            <div class="distance-bar" id="distanceBar">
-              <label>¿A qué distancia tomaste la foto? (cálculo óptico sin hoja):</label>
-              <div class="quick-presets">
-                <button type="button" class="preset-pill" data-dist="2">Cerca (~2 m)</button>
-                <button type="button" class="preset-pill active" data-dist="3.5">Media (~3.5 m)</button>
-                <button type="button" class="preset-pill" data-dist="6">Lejos (~6 m)</button>
-                <button type="button" class="preset-pill" data-dist="10">Azotea (~10 m)</button>
+            <!-- Controles de cámara en vivo (ocultos hasta abrir cámara) -->
+            <div class="live-cam-overlay" id="liveCamControls" hidden>
+              <div class="cam-guide-frame" aria-hidden="true"></div>
+              <div class="live-cam-bar">
+                <button class="btn outline cam-btn-light" type="button" id="cancelCamBtn">Cancelar</button>
+                <button class="shutter-btn" type="button" id="captureBtn" aria-label="Tomar foto"></button>
+                <span class="cam-spacer"></span>
               </div>
             </div>
           </div>
-        </div>
 
-        <aside class="cotizador-card-quote">
-          <h2>1. Elige el producto</h2>
+          <!-- Barra de herramientas tras capturar la foto -->
+          <div class="photo-tools" id="photoAdjustBar" hidden>
+            <div class="tools-header">
+              <span class="calib-badge" id="calibStatus">Calibrando...</span>
+              <div class="tools-header-btns">
+                <button class="btn outline small-btn" type="button" id="toggleRefModeBtn">Calibrar con objeto</button>
+                <button class="btn outline small-btn" type="button" id="retakeBtn">Nueva foto</button>
+              </div>
+            </div>
+
+            <!-- Modo calibración manual de 2 puntos (opcional para máxima exactitud) -->
+            <div class="ref-drawer" id="refDrawer" hidden>
+              <p class="ref-instruction" id="refInstruction">
+                Toca <strong>2 puntos</strong> sobre un objeto de la foto cuya medida conozcas:
+              </p>
+              <div class="ref-presets">
+                <button type="button" class="ref-pill active" data-len="0.90">Puerta (0.90 m)</button>
+                <button type="button" class="ref-pill" data-len="0.279">Hoja carta (0.28 m)</button>
+                <button type="button" class="ref-pill" data-len="0.40">Block (0.40 m)</button>
+                <div class="ref-custom-input">
+                  <input type="number" id="customRefInput" min="0.1" step="0.05" value="0.90" aria-label="Medida en metros">
+                  <span>m</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Selector rápido de distancia si no hay referencia física -->
+            <div class="distance-drawer" id="distanceBar">
+              <span class="dist-label">Distancia aproximada de la toma:</span>
+              <div class="dist-pills">
+                <button type="button" class="preset-pill" data-dist="2">2 m (cerca)</button>
+                <button type="button" class="preset-pill active" data-dist="3.5">3.5 m (normal)</button>
+                <button type="button" class="preset-pill" data-dist="6">6 m (lejos)</button>
+                <button type="button" class="preset-pill" data-dist="10">10 m (azotea)</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL DE PRODUCTO Y PRESUPUESTO -->
+        <aside class="cotizador-panel-quote">
+          <h2>Elige tu producto TOTOKA</h2>
           <div class="product-selector" id="productSelector">
             <button type="button" class="prod-chip active green" data-product="imperm">
-              <strong>TOTOKA IMPERM</strong>
-              <span>Impermeabilizante</span>
+              <div>
+                <strong>TOTOKA IMPERM</strong>
+                <small>Impermeabilizante ecológico</small>
+              </div>
+              <span class="chip-yield">1.5 m²/L</span>
             </button>
             <button type="button" class="prod-chip blue" data-product="color">
-              <strong>TOTOKA COLOR</strong>
-              <span>Pintura ecológica</span>
+              <div>
+                <strong>TOTOKA COLOR</strong>
+                <small>Pintura ecológica</small>
+              </div>
+              <span class="chip-yield">8.0 m²/L</span>
             </button>
             <button type="button" class="prod-chip brown" data-product="base">
-              <strong>TOTOKA BASE</strong>
-              <span>Resina acrílica</span>
+              <div>
+                <strong>TOTOKA BASE</strong>
+                <small>Resina acrílica sustentable</small>
+              </div>
+              <span class="chip-yield">5.0 m²/L</span>
             </button>
           </div>
 
-          <div class="quote-summary">
-            <div class="summary-rows">
-              <div><span>Medidas estimadas</span><strong id="sumDims">—</strong></div>
-              <div><span>Área calculada</span><strong id="sumArea">0.0 m²</strong></div>
-              <div><span>Material (2 manos)</span><strong id="sumLiters">0.0 L</strong></div>
-              <div><span>Presentación sugerida</span><strong id="sumPacks">—</strong></div>
-            </div>
-            <div class="summary-total">
-              <span>Presupuesto</span>
-              <strong id="sumTotal">$0 MXN</strong>
-            </div>
-            <p class="quote-disclaimer">* Incluye 2 manos y 10% de margen por absorción.</p>
+          <div class="quote-options-row">
+            <label>
+              <span>Manos</span>
+              <select id="coatsSelect">
+                <option value="1">1 mano</option>
+                <option value="2" selected>2 manos</option>
+                <option value="3">3 manos</option>
+              </select>
+            </label>
+            <label>
+              <span>Superficie</span>
+              <select id="surfaceSelect">
+                <option value="0">Lisa (0%)</option>
+                <option value="0.10" selected>Normal (+10%)</option>
+                <option value="0.20">Porosa (+20%)</option>
+              </select>
+            </label>
           </div>
 
-          <div class="quote-cta-group">
-            <button class="btn solid" type="button" id="sendWhatsappBtn">Pedir por WhatsApp</button>
-            <button class="btn outline" type="button" id="sendEmailBtn">Enviar por correo</button>
+          <div class="quote-card-result">
+            <div class="result-rows">
+              <div><span>Dimensiones</span><strong id="sumDims">Esperando foto</strong></div>
+              <div><span>Área neta</span><strong id="sumArea">0.0 m²</strong></div>
+              <div><span>Producto necesario</span><strong id="sumLiters">0.0 L</strong></div>
+              <div><span>Presentación óptima</span><strong id="sumPacks">—</strong></div>
+            </div>
+            <div class="result-total">
+              <span>Presupuesto estimado</span>
+              <strong id="sumTotal">$0 MXN</strong>
+            </div>
+            <p class="result-note">* Arrastra las esquinas verdes sobre tu foto para ajustar exactamente el área.</p>
+          </div>
+
+          <div class="quote-actions">
+            <button class="btn solid" type="button" id="sendWhatsappBtn">Solicitar por WhatsApp</button>
+            <button class="btn outline" type="button" id="sendEmailBtn">Enviar cotización por correo</button>
           </div>
         </aside>
       </div>
